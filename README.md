@@ -12,10 +12,13 @@ First seed the program with
 then run with
 ```rails server```
 You can either create your own user/admin or use one of the sample user/admin:
-Username            Password            Notes
-User1               Password            Already has an order created
-User2               Password            
-Admin               Password            Has admin privledges
+
+| Username | Password | Notes |
+| :--- | :---: | ---: |
+| Left-aligned | Center-aligned | Right-aligned |
+| User1 | Password | Already has an order created |
+| User2 | Password |  |
+| Admin | Password | Has admin privledges |
 
 ## Limitations
 A known limitation is the lack of favorites and advanced filtering features. While users can store products they want in their cart, they cannot both checkout their cart while having a separate list of products they are considering. Additionally, the website only supports searching by name and not by description, category, etc.
