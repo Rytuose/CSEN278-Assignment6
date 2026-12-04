@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_26_043450) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_04_041743) do
   create_table "cartprods", force: :cascade do |t|
     t.integer "cart_id"
     t.integer "product_id", null: false
@@ -42,10 +42,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_26_043450) do
   create_table "products", force: :cascade do |t|
     t.string "name"
     t.text "description"
-    t.string "image"
     t.decimal "price"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.binary "image_data"
+    t.string "image_type"
   end
 
   create_table "reviews", force: :cascade do |t|

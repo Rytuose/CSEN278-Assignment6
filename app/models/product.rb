@@ -4,10 +4,10 @@ class Product < ApplicationRecord
     has_many(:reviews, dependent: :destroy)
     has_many(:cartprods, dependent: :destroy)
 
-    validates(:name, :description, :image, presence: true)
+    validates(:name, :description, :image_data, :image_type, presence: true)
     validates(:price, numericality: {greater_than_or_equal_to: 0.01})
     validates(:name, uniqueness: true)
-    validates(:image, format: {with: %r{\.(jpg|gif|png)\Z}i, message: 'files must be jpg/gif/png'})
+    # validates(:image, format: {with: %r{\.(jpg|gif|png)\Z}i, message: 'files must be jpg/gif/png'})
 
     def make_sure_no_cartprods
         if self.cartprods.empty?

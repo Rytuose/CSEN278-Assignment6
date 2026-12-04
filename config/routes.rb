@@ -5,6 +5,7 @@ Rails.application.routes.draw do
   resources :cartprods, except: [:index, :show, :new, :edit]
   resources :carts, except: [:index, :show, :new, :edit]
   get "shopper/index" => "shopper#index", as: 'shopper'
+  get "products/image" => "products#image", as: 'image'
   #root("shopper#index", as: 'shopper')
   root("users#index")
   resources :products

@@ -5,7 +5,7 @@ class ProductsController < ApplicationController
   before_action(:set_cart)
   before_action(:check_admin, except: %i[ show ])
   before_action(:check_logged_in, only: %i[ show ])
-  before_action :set_product, only: %i[ show edit update destroy ]
+  before_action :set_product, only: %i[ show edit update destroy image ]
 
   # GET /products or /products.json
   def index
@@ -30,6 +30,11 @@ class ProductsController < ApplicationController
   def create
     @product = Product.new(product_params)
 
+    if params[:product][:image]
+      @product.image_data = params[:product][:image].read
+      @product.image_type = params[:product][:image].content_type
+    end
+
     respond_to do |format|
       if @product.save
         format.html { redirect_to @product, notice: "Product was successfully created." }
@@ -43,6 +48,12 @@ class ProductsController < ApplicationController
 
   # PATCH/PUT /products/1 or /products/1.json
   def update
+
+    if params[:product][:image]
+      @product.image_data = params[:product][:image].read
+      @product.image_type = params[:product][:image].content_type
+    end
+
     respond_to do |format|
       if @product.update(product_params)
         format.html { redirect_to @product, notice: "Product was successfully updated.", status: :see_other }
@@ -64,6 +75,17 @@ class ProductsController < ApplicationController
     end
   end
 
+  def image
+
+    puts "creating image"
+    @product.reload
+    send_data(
+      @product.image_data,
+      type: @product.image_type,
+      disposition: 'inline'
+    )
+  end
+
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_product
@@ -72,6 +94,6 @@ class ProductsController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def product_params
-      params.expect(product: [ :name, :description, :image, :price ])
+      params.expect(product: [ :name, :description, :price ])
     end
 end

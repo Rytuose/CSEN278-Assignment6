@@ -1,7 +1,7 @@
 <div id="<%= dom_id product %>" class="<%= cycle('list_line_odd', 'list_line_even') %>">
   
   <div>
-    <%= image_tag(product.image) %>
+    <%= image_tag image_path(id: product.id, time: product.updated_at) %>
   </div>
 
   <div>

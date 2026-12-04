@@ -14,6 +14,10 @@ Review.delete_all
 Product.delete_all
 User.delete_all
 
+image1 = File.binread(Rails.root.join("app/assets/images/p1.png"))
+image2 = File.binread(Rails.root.join("app/assets/images/p2.png"))
+image3 = File.binread(Rails.root.join("app/assets/images/p3.png"))
+image4 = File.binread(Rails.root.join("app/assets/images/p4.png"))
 
 # Create Products
 product1 = Product.create!(name: 'Product 1', 
@@ -21,7 +25,8 @@ product1 = Product.create!(name: 'Product 1',
       %{
         This is the description for product 1
       },
-    image: 'p1.png',
+    image_data: image1,
+    image_type: 'image/png',
     price: 28.00)
 
 product2 = Product.create!(name: 'Product 2', 
@@ -29,7 +34,8 @@ product2 = Product.create!(name: 'Product 2',
       %{
         This is the description for product 2
       },
-    image: 'p2.png',
+    image_data: image2,
+    image_type: 'image/png',
     price: 59.95)
 
 product3 = Product.create!(name: 'Product 3', 
@@ -37,7 +43,8 @@ product3 = Product.create!(name: 'Product 3',
       %{
         This is the description for product 3
       },
-    image: 'p3.png',
+    image_data: image3,
+    image_type: 'image/png',
     price: 49.99)
 
 product4 = Product.create!(name: 'Product 4', 
@@ -45,7 +52,8 @@ product4 = Product.create!(name: 'Product 4',
     %{
       This is the description for product 4
     },
-  image: 'p4.png',
+  image_data: image4,
+  image_type: 'image/png',
   price: 99.99)
 
 
