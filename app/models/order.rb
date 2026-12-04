@@ -8,7 +8,6 @@ class Order < ApplicationRecord
 
     def add_items_from_cart(cart_obj)
         cart_obj.cartprods.each do |item|
-            puts ("Cart Item #{item.id} |#{self.id}|")
             item.cart_id = nil
             item.order_id = self.id
             item.save

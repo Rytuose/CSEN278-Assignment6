@@ -76,8 +76,6 @@ class ProductsController < ApplicationController
   end
 
   def image
-
-    puts "creating image"
     @product.reload
     send_data(
       @product.image_data,

@@ -9,7 +9,6 @@ class UsersController < ApplicationController
   def index
     #@users = User.all
     if !@user
-      puts "New User"
       @user = User.new
     end
   end
@@ -29,12 +28,6 @@ class UsersController < ApplicationController
 
   # POST /users or /users.json
   def create
-    #@user = User.new(user_params)
-
-    puts("#{params}")
-    puts("Users #{params[:user][:username]}")
-    puts("Pass  #{params[:user][:password_digest]}")
-    puts("Admin #{params[:user][:admin]}")
 
     @user = User.new(username:params[:user][:username], password:params[:user][:password_digest], admin:params[:user][:admin])
 
@@ -73,18 +66,14 @@ class UsersController < ApplicationController
   end
 
   def login
-    puts("Login")
-
     @user = User.new(username:params[:user][:username], password:params[:user][:password_digest])
     user = User.find_by(username: params[:user][:username])
 
     success = false
     if user and user.authenticate(params[:user][:password_digest])
-      puts("success")
       success = true
       session[:user] = user.id
     else
-      puts("Reached")
       @user.errors.add(:base, "Wrong username or password")
     end
 
@@ -100,7 +89,6 @@ class UsersController < ApplicationController
   end
 
   def logout
-    puts "Logout"
     session[:user] = nil
     @cart.destroy!
     redirect_to root_path
