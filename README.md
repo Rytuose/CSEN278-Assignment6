@@ -15,7 +15,6 @@ You can either create your own user/admin or use one of the sample user/admin:
 
 | Username | Password | Notes |
 | :--- | :---: | ---: |
-| Left-aligned | Center-aligned | Right-aligned |
 | User1 | Password | Already has an order created |
 | User2 | Password |  |
 | Admin | Password | Has admin privledges |
