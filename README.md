@@ -10,7 +10,7 @@ Each individual product is it's own model and has many reviews which in itself i
 First seed the program with
 ```rails db:seed```
 then run with
-```rails server```
+```rails server```.
 You can either create your own user/admin or use one of the sample user/admin:
 
 | Username | Password | Notes |
