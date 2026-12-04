@@ -1,0 +1,25 @@
+<div id="<%= dom_id review %>">
+
+  <div>
+    <strong>Author:</strong>
+    <%= review.user.username %>
+  </div>
+
+  <div>
+    <strong>Rating:</strong>
+    <%= review.rating %>
+  </div>
+
+  <div>
+    <strong>Comment:</strong>
+    <%= review.comment %>
+  </div>
+
+  <% if review.user_id == session[:user] %>
+    <div>
+      <%= link_to "Edit this review", edit_review_path(review) %>
+      <%= button_to "Destroy this review", review_path(review), method: :delete %>
+    </div>
+  <% end %>
+
+</div>

@@ -1,0 +1,28 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @product %>
+
+
+<% if @admin %>
+  <div>
+    <%= link_to "Edit this product", edit_product_path(@product) %> |
+    <%= link_to "Back to products", products_path %>
+
+    <%= button_to "Destroy this product", @product, method: :delete %>
+  </div>
+<% else %>
+  <div>
+    <%= button_to("Add to cart", cartprods_path(product_id: @product.id), remote:true) %>
+    <%= button_to("Write a review", new_review_path, method: :get, params: {product_id: @product.id}) %>
+    <%= link_to "Back", root_path %>
+  </div>
+<% end %>
+
+<br>
+<% if @product.reviews.length > 0 %>
+  <h4>Avg Rating: <%= @product.avg_rating %> </h4>
+  <h3>Reviews</h3>
+  <% @product.reviews.each do |review| %>
+    <%= render review %> <br>
+  <% end %> 
+<% end %>

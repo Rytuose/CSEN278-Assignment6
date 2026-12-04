@@ -1,0 +1,23 @@
+<h1>Product Catalog</h1> <br>
+
+<%= form_with url: shopper_path, method: :get do |form| %>
+    <%= form.label :q, "Search products:" %>
+    <%= form.text_field :q %>
+    <%= form.submit "Search" %>
+<% end %>
+
+<% @allproducts.each do |product| %>
+<div class="entry">
+    <h2> <%= product.name %> </h2>
+
+    <div class="row">
+        <div>
+            <%= image_tag(product.image) %>
+        </div>
+        <p> <%= product.description %> </p> <br>
+    </div>
+    <%= number_to_currency(product.price) %>
+    <%= button_to("View Details", product_path(product.id), method: :get) %>
+    <%= button_to("Add to cart", cartprods_path(product_id: product.id), remote:true) %>
+</div>
+<% end %>

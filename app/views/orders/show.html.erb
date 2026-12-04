@@ -1,0 +1,10 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @order %>
+
+<% if @order%>
+    <% @order.cartprods.each do |item| %>
+        <li style="margin-left: 50px"><%= item.quantity %> - <%= item.product.name %> - <%= item.product.price%> </li>
+    <% end %>
+<% end %>
+

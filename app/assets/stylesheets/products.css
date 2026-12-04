@@ -1,0 +1,41 @@
+.products{
+    table{
+        border-collapse: collapse;
+    }
+
+    table tr td {
+        padding: 5px;
+        vertical-align: top;
+    }
+
+    .list_image {
+        width: 90px;
+        height: 110px;
+    }
+
+    .list_description {
+        width: 80%;
+    }
+
+    dl{
+        margin: 0;
+    }
+
+    dd{
+        margin: 0;
+    }
+
+    .list_actions {
+        font-size: x-small;
+        text-align: right;
+        padding-left: 1em;
+    }
+
+    .list_line_even{
+        background: #e1e1e1;
+    }
+
+    .list_line_odd{
+        background: #e6cced;
+    }
+}

@@ -1,0 +1,30 @@
+<div id="<%= dom_id order %>">
+
+  <% if @admin %>
+    <div>
+      <strong>Shopper:</strong>
+      <%= User.find(order.user_id).username%>
+    </div>
+  <% end %>
+
+  <div>
+    <strong>Name:</strong>
+    <%= order.name %>
+  </div>
+
+  <div>
+    <strong>Address:</strong>
+    <%= order.address %>
+  </div>
+
+  <div>
+    <strong>Email:</strong>
+    <%= order.email %>
+  </div>
+
+  <div>
+    <strong>Paytype:</strong>
+    <%= order.paytype %>
+  </div>
+
+</div>

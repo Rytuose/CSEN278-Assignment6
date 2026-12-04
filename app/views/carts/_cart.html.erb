@@ -1,0 +1,22 @@
+<div id="<%= dom_id cart %>">
+
+    <p style="color: green"><%= notice %></p>
+
+    <h3 style="margin-left:0"> Items in your shopping cart </h3>
+
+    <ul>
+    <% if @cart%>
+        <% @cart.cartprods.each do |item| %>
+            <li><%= item.quantity %> - <%= item.product.name %> - <%= item.product.price%> </li>
+        <% end %>
+        Total price: <%=@cart.total_price %>
+    <% end %>
+    </ul>
+
+    
+
+    <%= button_to("Empty Cart", @cart, method: :delete, data: {confirm: "Are you sure?"}) %>
+    <%= button_to("Checkout", new_order_path, method: :get) %>
+
+
+</div>
