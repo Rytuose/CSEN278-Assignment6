@@ -33,6 +33,7 @@ class ReviewsController < ApplicationController
     @review.user_id = session[:user]
     @review.product_id = params[:review][:product_id]
     @product = Product.find(params[:review][:product_id])
+    params[:product_id] = params[:review][:product_id]
 
     respond_to do |format|
       if @review.save

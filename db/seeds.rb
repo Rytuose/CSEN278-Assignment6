@@ -20,41 +20,41 @@ image3 = File.binread(Rails.root.join("app/assets/images/p3.png"))
 image4 = File.binread(Rails.root.join("app/assets/images/p4.png"))
 
 # Create Products
-product1 = Product.create!(name: 'Product 1', 
+product1 = Product.create!(name: 'Anchor', 
     description:
       %{
-        This is the description for product 1
+        A heavy object that keeps ships from drifting.
       },
     image_data: image1,
     image_type: 'image/png',
-    price: 28.00)
+    price: 50.00)
 
-product2 = Product.create!(name: 'Product 2', 
+product2 = Product.create!(name: 'Apple', 
     description:
       %{
-        This is the description for product 2
+        A fresh green apple.
       },
     image_data: image2,
     image_type: 'image/png',
-    price: 59.95)
+    price: 1.99)
 
-product3 = Product.create!(name: 'Product 3', 
+product3 = Product.create!(name: 'Bananas', 
     description:
       %{
-        This is the description for product 3
+        A batch of 4 bananas.
       },
     image_data: image3,
     image_type: 'image/png',
-    price: 49.99)
+    price: 1.99)
 
-product4 = Product.create!(name: 'Product 4', 
+product4 = Product.create!(name: 'Barrel', 
   description:
     %{
-      This is the description for product 4
+      A barrel that can be used to store liquids.
     },
   image_data: image4,
   image_type: 'image/png',
-  price: 99.99)
+  price: 14.99)
 
 
 # Create Users  
