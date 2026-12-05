@@ -21,7 +21,7 @@ class OrdersController < ApplicationController
 
   # GET /orders/1 or /orders/1.json
   def show
-    if @order.user_id != session[:user]
+    if @order.user_id != session[:user] and !User.find(session[:user]).admin
       redirect_to(orders_url, notice: "You are not authorized to view this order.")
     end
   end

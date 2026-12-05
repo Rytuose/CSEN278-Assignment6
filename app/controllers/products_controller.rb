@@ -3,7 +3,7 @@ class ProductsController < ApplicationController
   include(CheckLoggedIn)
 
   before_action(:set_cart)
-  before_action(:check_admin, except: %i[ show ])
+  before_action(:check_admin, except: %i[ show image ])
   before_action(:check_logged_in, only: %i[ show ])
   before_action :set_product, only: %i[ show edit update destroy image ]
 
@@ -76,7 +76,6 @@ class ProductsController < ApplicationController
   end
 
   def image
-    @product.reload
     send_data(
       @product.image_data,
       type: @product.image_type,

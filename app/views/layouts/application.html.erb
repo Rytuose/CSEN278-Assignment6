@@ -39,6 +39,7 @@
           <%= render(@cart) %>
         <% end %>
         <% if session[:user]%>
+          <br>
           <%= button_to("Shop Products", :shopper, method: :get) %> <br>
           <% if User.find(session[:user]).admin %>
             <%= button_to("Edit Products", :products, method: :get) %> <br>
